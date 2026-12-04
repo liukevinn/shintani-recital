@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon Shintani Live</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Bungee&family=Rubik+Mono+One&family=Monoton&display=swap" rel="stylesheet">
+<style>
+/* VOICE: maximum hype, a rave flyer that screams
+   IDEA: a psychedelic concert poster crossed with a light-up piano
+   PICTURE: giant tilted countdown slabs over a spinning sunburst, a playable keyboard
+   COLOUR and TYPE: hot pink, electric yellow, cyan, violet, lime on black ink; Bungee Shade + Rubik Mono One
+   LAYOUT: marquee, name, countdown, hype line, piano, marquee */
+@property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{color-scheme:dark;--pink:#ff2bd6;--yel:#ffe600;--cy:#00f0ff;--vio:#7b2bff;--lime:#7dff2b;--org:#ff6a00;--ink:#0a0014}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{min-height:100vh;color:#fff;font:16px/1.4 Bungee,system-ui,sans-serif;overflow-x:clip;background:var(--ink);cursor:crosshair}
+.bg{position:fixed;inset:-50%;z-index:-3;background:conic-gradient(from var(--a),var(--pink),var(--yel),var(--lime),var(--cy),var(--vio),var(--pink));animation:spin 14s linear infinite;filter:saturate(1.4)}
+.dots{position:fixed;inset:0;z-index:-2;background:radial-gradient(circle,rgba(10,0,20,.55) 1.6px,transparent 2px) 0 0/14px 14px;mix-blend-mode:multiply}
+.burst{position:fixed;left:50%;top:48%;width:220vmax;height:220vmax;translate:-50% -50%;z-index:-1;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 6deg,transparent 6deg 12deg);animation:rot 40s linear infinite;mix-blend-mode:overlay}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none}
+@keyframes spin{to{--a:360deg}}
+@keyframes rot{to{rotate:360deg}}
+
+.mq{position:relative;z-index:6;overflow:hidden;white-space:nowrap;background:var(--ink);border-block:4px solid var(--yel);font:22px/1 'Rubik Mono One',sans-serif;padding:10px 0;rotate:-1.5deg;margin:14px -20px}
+.mq.b{rotate:1.5deg;background:var(--yel);color:var(--ink);border-color:var(--pink)}
+.mq span{display:inline-block;animation:mq 18s linear infinite;padding-right:40px}
+.mq.b span{animation-direction:reverse}
+.mq i{font-style:normal;color:var(--pink);margin:0 .5em}
+.mq.b i{color:var(--vio)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+main{position:relative;z-index:4;display:grid;justify-items:center;gap:clamp(14px,2.5vw,28px);padding:clamp(10px,3vw,30px) max(4vw,12px)}
+.pre{font:clamp(14px,2.2vw,22px)/1 'Rubik Mono One';background:var(--ink);padding:10px 18px;border:3px solid #fff;rotate:-3deg;box-shadow:6px 6px 0 var(--pink);animation:wob 2.2s ease-in-out infinite}
+h1{margin:0;text-align:center;font:clamp(46px,11.5vw,170px)/.92 'Bungee Shade',Bungee,sans-serif;letter-spacing:-.02em}
+h1 .w{display:block;white-space:nowrap}
+h1 span{display:inline-block;animation:hop 1.6s ease-in-out infinite,hue 3s linear infinite;color:var(--yel);text-shadow:4px 4px 0 var(--pink),8px 8px 0 var(--vio),12px 12px 0 var(--ink)}
+@keyframes hop{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14%) rotate(5deg)}}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+@keyframes wob{0%,100%{rotate:-3deg;scale:1}50%{rotate:3deg;scale:1.06}}
+.sub{font:clamp(18px,3.6vw,44px)/1 Monoton,cursive;color:#fff;text-shadow:0 0 12px var(--cy),0 0 30px var(--pink);text-align:center;animation:flick 3s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.2}95%{opacity:1}97%{opacity:.4}}
+
+.cd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2.4vw,30px);width:min(1100px,100%);position:relative}
+.u{position:relative;background:var(--c);border:5px solid var(--ink);border-radius:22px;padding:clamp(10px,2vw,22px) 6px clamp(8px,1.4vw,16px);box-shadow:10px 10px 0 var(--ink),10px 10px 0 9px var(--c2);text-align:center;rotate:var(--r);animation:bob 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.u:nth-child(1){--c:var(--pink);--c2:var(--yel);--r:-4deg;--d:0s}
+.u:nth-child(2){--c:var(--cy);--c2:var(--pink);--r:2deg;--d:-.8s}
+.u:nth-child(3){--c:var(--yel);--c2:var(--vio);--r:-2deg;--d:-1.6s}
+@keyframes bob{50%{translate:0 -10px}}
+.n{display:block;font:clamp(44px,12.5vw,170px)/1 'Rubik Mono One',sans-serif;color:var(--ink);position:relative;font-variant-numeric:tabular-nums;white-space:nowrap}
+.n::before,.n::after{content:attr(data-t);position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none}
+.n::before{color:var(--pink);translate:-4px 0;opacity:.0}
+.n::after{color:var(--cy);translate:4px 0;opacity:.0}
+.u.pop .n{animation:pop .42s cubic-bezier(.2,2,.4,1)}
+.u.pop .n::before,.u.pop .n::after{opacity:.9;animation:glitch .4s steps(3) both}
+@keyframes pop{0%{transform:scale(1.35) rotate(-6deg)}100%{transform:none}}
+@keyframes glitch{0%{clip-path:inset(0 0 60% 0)}50%{clip-path:inset(40% 0 20% 0)}100%{clip-path:inset(80% 0 0 0);opacity:0}}
+.l{display:inline-block;margin-top:6px;font:clamp(11px,1.8vw,20px)/1 'Rubik Mono One';background:var(--ink);color:var(--c);padding:6px 12px;border-radius:999px}
+.ms{position:absolute;right:-6px;top:-22px;font:clamp(14px,2.4vw,26px)/1 'Rubik Mono One';background:var(--lime);color:var(--ink);border:3px solid var(--ink);padding:6px 10px;rotate:8deg;border-radius:10px;font-variant-numeric:tabular-nums;z-index:2}
+
+.hype{font:clamp(22px,5vw,60px)/1.05 Bungee,sans-serif;text-align:center;color:var(--ink);background:#fff;padding:.25em .6em;border:5px solid var(--ink);box-shadow:8px 8px 0 var(--pink),16px 16px 0 var(--cy);rotate:-1.5deg;max-width:100%;text-wrap:balance;min-height:1.6em}
+.hype.in{animation:slam .5s cubic-bezier(.2,2.2,.4,1)}
+@keyframes slam{0%{transform:scale(2.4) rotate(12deg);opacity:0}100%{transform:none;opacity:1}}
+.when{font:clamp(13px,1.6vw,17px)/1.5 'Rubik Mono One';text-align:center;background:rgba(10,0,20,.82);padding:10px 16px;border-radius:14px;border:2px dashed var(--yel)}
+.when b{color:var(--yel);font-weight:400}
+
+.btn{font:clamp(16px,2.4vw,24px)/1 Bungee;cursor:pointer;color:var(--ink);background:var(--lime);border:5px solid var(--ink);padding:14px 26px;border-radius:999px;box-shadow:6px 6px 0 var(--ink);transition:transform .1s,box-shadow .1s;animation:wob 1.4s ease-in-out infinite;min-height:44px}
+.btn:hover{background:var(--yel)}
+.btn:active{transform:translate(6px,6px);box-shadow:0 0 0 var(--ink)}
+.btn:focus-visible{outline:4px solid #fff;outline-offset:4px}
+
+.pw{width:min(980px,100%);background:var(--ink);padding:14px 14px 18px;border-radius:20px;border:4px solid #fff;box-shadow:0 0 0 6px var(--pink),0 0 60px var(--cy);position:relative}
+.pw p{margin:0 0 10px;font:12px/1.3 'Rubik Mono One';color:var(--cy);text-align:center}
+.piano{position:relative;display:flex;height:clamp(110px,18vw,190px);user-select:none;touch-action:none}
+.k{flex:1;background:#fff;border:2px solid var(--ink);border-radius:0 0 10px 10px;cursor:pointer;transition:background .08s,transform .08s}
+.k.bk{position:absolute;top:0;width:calc(100%/14*.62);height:60%;background:#14001f;z-index:2;border-color:#000;border-radius:0 0 7px 7px}
+.k.on{background:var(--kc)!important;transform:translateY(3px);box-shadow:0 0 30px var(--kc),inset 0 -8px 0 rgba(0,0,0,.25)}
+
+.shapes{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.shapes svg{position:absolute;animation:rot var(--s) linear infinite,flt calc(var(--s)/3) ease-in-out infinite alternate}
+@keyframes flt{to{translate:0 40px}}
+
+body.tick main{animation:shake .18s}
+@keyframes shake{25%{transform:translate(3px,-2px) rotate(.3deg)}75%{transform:translate(-3px,2px) rotate(-.3deg)}}
+body.chaos .bg{animation-duration:1.2s}
+body.chaos .burst{animation-duration:3s}
+body.chaos h1 span{animation-duration:.4s,.6s}
+body.chaos .flash{animation:fl .25s steps(2) infinite}
+.flash{position:fixed;inset:0;z-index:3;pointer-events:none;mix-blend-mode:difference;background:#fff;opacity:0}
+@keyframes fl{50%{opacity:.5}}
+footer{position:relative;z-index:4;text-align:center;font:12px/1.4 'Rubik Mono One';padding:10px 16px 28px;color:#fff;text-shadow:2px 2px 0 var(--ink)}
+
+@media(max-width:600px){
+  .cd{gap:8px}.u{border-width:3px;border-radius:14px;box-shadow:5px 5px 0 var(--ink),5px 5px 0 5px var(--c2)}
+  .ms{top:-16px;right:-2px}.mq{font-size:16px}
+  .hype{box-shadow:5px 5px 0 var(--pink),10px 10px 0 var(--cy)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:30s!important}
+  body.tick main{animation:none}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="dots"></div><div class="burst"></div><div class="shapes" id="shapes"></div><div class="flash"></div>
+<canvas id="cv"></canvas>
+
+<div class="mq"><span id="mq1"></span></div>
+
+<main>
+  <div class="pre">A Piano Recital Starring</div>
+  <h1 id="name"><span class="w">BRANDON</span><span class="w">SHINTANI</span></h1>
+  <div class="sub">LIVE · ON · THE · KEYS</div>
+
+  <div class="cd" id="cd">
+    <div class="u"><span class="n" id="h" data-t="00">00</span><span class="l">Hours</span></div>
+    <div class="u"><span class="n" id="m" data-t="00">00</span><span class="l">Minutes</span></div>
+    <div class="u"><span class="n" id="s" data-t="00">00</span><span class="l">Seconds</span><span class="ms" id="cs">.00</span></div>
+  </div>
+
+  <div class="hype" id="hype">GET HYPE</div>
+  <div class="when">Monday, December 7 · <b>12:00 PM EST</b><br><span id="local"></span></div>
+  <button class="btn" id="loud">MAKE IT LOUDER</button>
+
+  <div class="pw">
+    <p>Warm up with Brandon: tap the keys or play A W S E D F T G Y H U J K</p>
+    <div class="piano" id="piano"></div>
+  </div>
+</main>
+
+<div class="mq b"><span id="mq2"></span></div>
+<footer>Be there or be flat ♭</footer>
+
+<script>
+{
+const TARGET = Date.UTC(2026, 11, 7, 17, 0, 0); // Dec 7 2026, 12:00 PM EST (UTC-5)
+const COLORS = ['#ff2bd6','#ffe600','#00f0ff','#7b2bff','#7dff2b','#ff6a00'];
+const PHRASES = ['GET HYPE','88 KEYS. 10 FINGERS. 1 LEGEND.','CLEAR YOUR CALENDAR','FORTISSIMO ENERGY','BRING TISSUES','NO WRONG NOTES ONLY VIBES','ENCORE ENCORE ENCORE','THE PEDAL IS DOWN','SHINTANI SZN','STANDING OVATION LOADING…','BRAVO IN ADVANCE','CHOPIN? MORE LIKE CHOP-WIN'];
+const rnd = (a, b) => a + Math.random() * (b - a);
+const pick = a => a[Math.floor(Math.random() * a.length)];
+
+/* marquees */
+const mqText = '<i>✦</i>BRANDON SHINTANI<i>♪</i>PIANO RECITAL<i>♫</i>DEC 7<i>✦</i>12PM EST<i>♬</i>BE THERE<i>𝄞</i>';
+document.getElementById('mq1').innerHTML = mqText.repeat(8);
+document.getElementById('mq2').innerHTML = mqText.repeat(8);
+
+/* split name into hopping letters */
+document.querySelectorAll('h1 .w').forEach((w, wi) => {
+  w.innerHTML = [...w.textContent].map((c, i) =>
+    `<span style="animation-delay:${-(i * .12 + wi * .3)}s,${-(i * .25)}s">${c}</span>`).join('');
+});
+
+/* floating shapes */
+const SH = [
+  c => `<polygon points="50,2 61,38 98,38 68,60 79,96 50,74 21,96 32,60 2,38 39,38" fill="${c}" stroke="#0a0014" stroke-width="4"/>`,
+  c => `<circle cx="50" cy="50" r="40" fill="none" stroke="${c}" stroke-width="14" stroke-dasharray="20 10"/>`,
+  c => `<path d="M5 50 Q 20 10 35 50 T 65 50 T 95 50" fill="none" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`,
+  c => `<polygon points="50,6 96,92 4,92" fill="${c}" stroke="#0a0014" stroke-width="5"/>`,
+  c => `<text x="50" y="78" font-size="80" text-anchor="middle" fill="${c}" stroke="#0a0014" stroke-width="3">♪</text>`
+];
+document.getElementById('shapes').innerHTML = Array.from({length: 16}, () => {
+  const s = rnd(40, 130);
+  return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" style="left:${rnd(-3, 95)}%;top:${rnd(-3, 92)}%;--s:${rnd(8, 26)}s;opacity:${rnd(.55, .95)}">${pick(SH)(pick(COLORS))}</svg>`;
+}).join('');
+
+/* local time line */
+const localStr = new Date(TARGET).toLocaleString([], {weekday: 'long', hour: 'numeric', minute: '2-digit', timeZoneName: 'short'});
+document.getElementById('local').textContent = 'That’s ' + localStr + ' where you are';
+
+/* canvas particles */
+const cv = document.getElementById('cv'), ctx = cv.getContext('2d');
+let W, H, P = [];
+const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); };
+fit(); addEventListener('resize', fit);
+const NOTES = ['♪','♫','♬','♩','𝄞','♭','♯'];
+function spawn(x, y, n, power = 1) {
+  for (let i = 0; i < n && P.length < 700; i++) {
+    const a = rnd(0, Math.PI * 2), v = rnd(2, 11) * power, t = Math.random();
+    P.push({x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, r: rnd(0, 6), vr: rnd(-.3, .3), s: rnd(8, 22),
+      c: pick(COLORS), k: t < .3 ? 'n' : t < .85 ? 'c' : 'o', ch: pick(NOTES), life: 1, dl: rnd(.006, .014), g: .18});
+  }
+}
+function ambient() {
+  if (P.length < 500) P.push({x: rnd(0, W), y: H + 30, vx: rnd(-.6, .6), vy: rnd(-3.2, -1.2), r: 0, vr: rnd(-.04, .04),
+    s: rnd(20, 48), c: pick(COLORS), k: 'n', ch: pick(NOTES), life: 1, dl: .0025, g: 0});
+}
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  for (let i = P.length - 1; i >= 0; i--) {
+    const p = P[i];
+    p.vy += p.g; p.vx *= .99; p.x += p.vx; p.y += p.vy; p.r += p.vr; p.life -= p.dl;
+    if (p.life <= 0 || p.y > H + 60 || p.y < -80) { P.splice(i, 1); continue; }
+    ctx.save(); ctx.globalAlpha = Math.min(1, p.life * 1.5); ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.fillStyle = p.c; ctx.strokeStyle = '#0a0014'; ctx.lineWidth = 3;
+    if (p.k === 'n') { ctx.font = `${p.s}px serif`; ctx.strokeText(p.ch, 0, 0); ctx.fillText(p.ch, 0, 0); }
+    else if (p.k === 'c') { ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); }
+    else { ctx.beginPath(); ctx.arc(0, 0, p.s / 2, 0, 7); ctx.fill(); ctx.stroke(); }
+    ctx.restore();
+  }
+  if (Math.random() < .35) ambient();
+  requestAnimationFrame(draw);
+}
+draw();
+addEventListener('pointerdown', e => { if (!e.target.closest('.piano')) spawn(e.clientX, e.clientY, 60); });
+let lastTrail = 0;
+addEventListener('pointermove', e => {
+  const t = performance.now(); if (t - lastTrail < 30) return; lastTrail = t;
+  P.push({x: e.clientX, y: e.clientY, vx: rnd(-1, 1), vy: rnd(-1, 1), r: 0, vr: .1, s: rnd(6, 12), c: pick(COLORS), k: 'o', life: 1, dl: .03, g: .05});
+});
+
+/* audio + piano */
+let AC = null;
+const ac = () => { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume(); } catch (e) { AC = null; } return AC; };
+function tone(midi, when = 0, dur = 1.2, vol = .22) {
+  const a = ac(); if (!a) return;
+  const t = a.currentTime + when, f = 440 * 2 ** ((midi - 69) / 12), g = a.createGain();
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .01); g.gain.exponentialRampToValueAtTime(.001, t + dur);
+  g.connect(a.destination);
+  [[1, 'triangle', 1], [2, 'sine', .35], [3, 'sine', .12]].forEach(([m, type, v]) => {
+    const o = a.createOscillator(), og = a.createGain(); o.type = type; o.frequency.value = f * m; og.gain.value = v;
+    o.connect(og); og.connect(g); o.start(t); o.stop(t + dur);
+  });
+}
+const piano = document.getElementById('piano');
+const WHITE = [0, 2, 4, 5, 7, 9, 11], BLACK = {0: 1, 2: 3, 5: 6, 7: 8, 9: 10};
+const keys = {};
+for (let oct = 0; oct < 2; oct++) WHITE.forEach((n, wi) => {
+  const midi = 60 + oct * 12 + n, idx = oct * 7 + wi;
+  const k = document.createElement('div'); k.className = 'k'; k.dataset.m = midi; piano.appendChild(k); keys[midi] = k;
+  if (BLACK[n]) {
+    const b = document.createElement('div'); b.className = 'k bk'; b.dataset.m = midi + 1;
+    b.style.left = `calc(${(idx + 1) / 14 * 100}% - ${100 / 14 * .31}%)`; piano.appendChild(b); keys[midi + 1] = b;
+  }
+});
+function light(midi, sound) {
+  const k = keys[midi]; if (!k) return;
+  k.style.setProperty('--kc', pick(COLORS)); k.classList.add('on');
+  setTimeout(() => k.classList.remove('on'), 220);
+  if (sound) {
+    tone(midi);
+    const r = k.getBoundingClientRect(); spawn(r.left + r.width / 2, r.top, 18, .7);
+  }
+}
+piano.addEventListener('pointerdown', e => { const k = e.target.closest('.k'); if (k) { e.preventDefault(); light(+k.dataset.m, true); } });
+const KMAP = {a: 60, w: 61, s: 62, e: 63, d: 64, f: 65, t: 66, g: 67, y: 68, h: 69, u: 70, j: 71, k: 72, o: 73, l: 74, p: 75, ';': 76};
+addEventListener('keydown', e => { if (!e.repeat && KMAP[e.key.toLowerCase()] !== undefined) light(KMAP[e.key.toLowerCase()], true); });
+
+/* LOUDER button: chaos mode + arpeggio */
+const loud = document.getElementById('loud');
+loud.addEventListener('click', () => {
+  const on = document.body.classList.toggle('chaos');
+  loud.textContent = on ? 'OK OK CALM DOWN' : 'MAKE IT LOUDER';
+  if (on) {
+    [60, 64, 67, 72, 76, 79, 84, 79, 76, 72].forEach((m, i) => { tone(m, i * .08, .9, .16); setTimeout(() => light(m), i * 80); });
+    for (let i = 0; i < 6; i++) setTimeout(() => spawn(rnd(0, W), rnd(0, H * .6), 70, 1.3), i * 120);
+  }
+});
+
+/* hype phrases */
+const hype = document.getElementById('hype'); let hi = 0;
+setInterval(() => {
+  hi = (hi + 1) % PHRASES.length; hype.textContent = PHRASES[hi];
+  hype.classList.remove('in'); void hype.offsetWidth; hype.classList.add('in');
+  hype.style.background = pick(['#fff', '#ffe600', '#7dff2b', '#00f0ff']);
+}, 2600);
+
+/* countdown */
+const el = {h: document.getElementById('h'), m: document.getElementById('m'), s: document.getElementById('s'), cs: document.getElementById('cs')};
+const prev = {};
+const pad = n => String(n).padStart(2, '0');
+const ARP = [60, 64, 67, 72, 67, 64, 62, 65, 69, 74, 69, 65];
+let lastSec = -1, done = false;
+function set(key, val) {
+  if (prev[key] === val) return; prev[key] = val;
+  el[key].textContent = val; el[key].dataset.t = val;
+  const u = el[key].parentElement; u.classList.remove('pop'); void u.offsetWidth; u.classList.add('pop');
+}
+function showtime() {
+  done = true;
+  document.getElementById('cd').innerHTML = '<div class="u" style="grid-column:1/-1"><span class="n" data-t="SHOWTIME">SHOWTIME</span><span class="l">Brandon is live right now</span></div>';
+  hype.textContent = 'IT’S HAPPENING!!!';
+  document.body.classList.add('chaos');
+  setInterval(() => spawn(rnd(0, W), rnd(0, H * .5), 50, 1.4), 400);
+}
+function tick() {
+  const diff = TARGET - Date.now();
+  if (diff <= 0) { if (!done) showtime(); return; }
+  const sec = Math.floor(diff / 1000);
+  set('h', pad(Math.floor(sec / 3600)));
+  set('m', pad(Math.floor(sec / 60) % 60));
+  set('s', pad(sec % 60));
+  el.cs.textContent = '.' + pad(Math.floor(diff / 10) % 100);
+  if (sec !== lastSec) {
+    if (lastSec !== -1) {
+      document.body.classList.remove('tick'); void document.body.offsetWidth; document.body.classList.add('tick');
+      light(ARP[sec % ARP.length]);
+      const r = el.s.getBoundingClientRect(); spawn(r.left + r.width / 2, r.top + r.height / 2, 14, .8);
+      if (sec % 60 === 0) for (let i = 0; i < 5; i++) setTimeout(() => spawn(rnd(0, W), rnd(0, H * .5), 60), i * 150);
+    }
+    lastSec = sec;
+  }
+}
+tick(); setInterval(tick, 37);
+}
+</script>
+</body>
+</html>
